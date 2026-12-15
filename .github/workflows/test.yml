@@ -1,0 +1,37 @@
+name: Find Lowest Number Tests
+
+on:
+  push:
+
+jobs:
+  test:
+    name: Test Find Lowest Number Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Test with ten numbers
+        run: |
+          python3 find_lowest_number.py test_data/test1_input.txt /tmp/test1_output.txt
+          diff -u test_data/test1_expected.txt /tmp/test1_output.txt
+          echo "Test 1 passed: lowest of ten numbers"
+
+      - name: Test with one number
+        run: |
+          python3 find_lowest_number.py test_data/test2_input.txt /tmp/test2_ou>
+          diff -u test_data/test2_expected.txt /tmp/test2_output.txt
+          echo "Test 2 passed: Single numbers"
+
+      - name: Test for blank files
+        run: |
+          python3 find_lowest_number.py test_data/test3_input.txt /tmp/test3_ou>
+          diff -u test_data/test3_expected.txt /tmp/test3_output.txt
+          echo "Test 3 passed: blank input file"
+
